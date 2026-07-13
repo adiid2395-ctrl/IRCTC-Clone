@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRCTC - Railway Reservation System</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Splash Screen -->
+        <div id="splash-screen" class="screen active">
+            <div class="splash-container">
+                <div class="splash-logo">
+                    <i class="fas fa-train"></i>
+                    <h1>IRCTC</h1>
+                </div>
+                <p class="splash-subtitle">Indian Railway Catering & Tourism Corporation</p>
+                <p class="splash-tagline">Safe | Secure | Reliable</p>
+                <div class="splash-loader">
+                    <div class="loader-bar"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-train"></i>
+                        <h2>Welcome Back</h2>
+                        <p>Login to your IRCTC account</p>
+                    </div>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> User ID</label>
+                            <input type="text" id="login-userid" placeholder="Enter User ID" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-lock"></i> Password</label>
+                            <input type="password" id="login-password" placeholder="Enter Password" required>
+                        </div>
+                        <div class="form-group captcha-group">
+                            <label><i class="fas fa-shield-alt"></i> Captcha</label>
+                            <div class="captcha-row">
+                                <span id="captcha-display" class="captcha-text"></span>
+                                <button type="button" id="refresh-captcha" class="btn-icon"><i class="fas fa-sync-alt"></i></button>
+                            </div>
+                            <input type="text" id="login-captcha" placeholder="Enter captcha" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full">
+                            <i class="fas fa-sign-in-alt"></i> LOGIN
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>New User? <a href="#" id="show-register">Register Here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Screen -->
+        <div id="register-screen" class="screen">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <i class="fas fa-user-plus"></i>
+                        <h2>Create Account</h2>
+                        <p>Register for IRCTC services</p>
+                    </div>
+                    <form id="register-form">
+                        <div class="form-group">
+                            <label>User ID</label>
+                            <div class="input-row">
+                                <input type="text" id="reg-userid" placeholder="User ID" required>
+                                <button type="button" id="generate-id" class="btn btn-small btn-secondary">Generate</button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="reg-name" placeholder="Enter full name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="reg-email" placeholder="Enter email">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="reg-phone" placeholder="10 digit mobile number" pattern="[0-9]{10}">
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="Min 6 characters" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" id="reg-confirm" placeholder="Confirm password" required>
+                        </div>
+                        <button type="submit" class="btn btn-success btn-full">
+                            <i class="fas fa-user-check"></i> REGISTER
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p>Already have an account? <a href="#" id="show-login">Login</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <i class="fas fa-train"></i>
+                    <span>IRCTC Dashboard</span>
+                </div>
+                <div class="header-right">
+                    <span id="user-display">Welcome, User</span>
+                    <button id="logout-btn" class="btn btn-small btn-danger"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </header>
+            <div class="dashboard-grid">
+                <div class="menu-card" data-page="booking">
+                    <div class="menu-icon"><i class="fas fa-ticket-alt"></i></div>
+                    <h3>Book Ticket</h3>
+                    <p>Search and book train tickets</p>
+                </div>
+                <div class="menu-card" data-page="pnr-status">
+                    <div class="menu-icon"><i class="fas fa-search"></i></div>
+                    <h3>PNR Status</h3>
+                    <p>Check your booking status</p>
+                </div>
+                <div class="menu-card" data-page="cancel">
+                    <div class="menu-icon"><i class="fas fa-times-circle"></i></div>
+                    <h3>Cancel Ticket</h3>
+                    <p>Cancel your bookings</p>
+                </div>
+                <div class="menu-card" data-page="schedule">
+                    <div class="menu-icon"><i class="fas fa-calendar-alt"></i></div>
+                    <h3>Train Schedule</h3>
+                    <p>View train timings & routes</p>
+                </div>
+                <div class="menu-card" data-page="profile">
+                    <div class="menu-icon"><i class="fas fa-user-circle"></i></div>
+                    <h3>My Profile</h3>
+                    <p>View your profile & bookings</p>
+                </div>
+                <div class="menu-card" data-page="logout" id="logout-card">
+                    <div class="menu-icon"><i class="fas fa-power-off"></i></div>
+                    <h3>Logout</h3>
+                    <p>Sign out of your account</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Screen -->
+        <div id="booking-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-icon back-btn"><i class="fas fa-arrow-left"></i></button>
+                    <span>Book Your Journey</span>
+                </div>
+            </header>
+            <div class="content-container">
+                <div class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Journey Date</label>
+                            <input type="date" id="booking-date" required>
+                        </div>
+                    </div>
+                    <div class="form-row two-col">
+                        <div class="form-group">
+                            <label>From Station</label>
+                            <input type="text" id="from-station" list="stations-list" placeholder="Search station..." required>
+                            <datalist id="stations-list"></datalist>
+                        </div>
+                        <div class="form-group">
+                            <label>To Station</label>
+                            <input type="text" id="to-station" list="stations-list" placeholder="Search station..." required>
+                        </div>
+                    </div>
+                    <button id="find-trains-btn" class="btn btn-primary">
+                        <i class="fas fa-search"></i> FIND TRAINS
+                    </button>
+
+                    <div id="train-results" class="results-section hidden">
+                        <h3><i class="fas fa-list"></i> Available Trains</h3>
+                        <div id="trains-list"></div>
+                    </div>
+
+                    <div id="booking-details" class="hidden">
+                        <div class="form-row two-col">
+                            <div class="form-group">
+                                <label>Travel Class</label>
+                                <select id="class-type">
+                                    <option value="AC (1A/2A/3A)">AC (1A/2A/3A)</option>
+                                    <option value="Sleeper (SL)">Sleeper (SL)</option>
+                                    <option value="General (2S)">General (2S)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Quota</label>
+                                <select id="quota-type">
+                                    <option value="General">General</option>
+                                    <option value="Tatkal">Tatkal</option>
+                                    <option value="Premium Tatkal">Premium Tatkal</option>
+                                    <option value="Ladies">Ladies</option>
+                                    <option value="Senior Citizen">Senior Citizen</option>
+                                    <option value="Divyangjan">Divyangjan</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row two-col">
+                            <div class="form-group">
+                                <label>Berth Preference</label>
+                                <select id="berth-pref">
+                                    <option value="No Preference">No Preference</option>
+                                    <option value="Lower">Lower</option>
+                                    <option value="Middle">Middle</option>
+                                    <option value="Upper">Upper</option>
+                                    <option value="Side Lower">Side Lower</option>
+                                    <option value="Side Upper">Side Upper</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Meal Option</label>
+                                <select id="meal-option">
+                                    <option value="No Meal">No Meal</option>
+                                    <option value="Veg Meal Rs 120">Veg Meal Rs 120</option>
+                                    <option value="Non-Veg Meal Rs 150">Non-Veg Meal Rs 150</option>
+                                    <option value="Jain Meal Rs 130">Jain Meal Rs 130</option>
+                                    <option value="Breakfast Rs 80">Breakfast Rs 80</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="insurance-check">
+                                <span>Travel Insurance (Rs 0.50/pax)</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="wheelchair-check">
+                                <span>Wheelchair Assistance (+Rs 50)</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="blanket-check">
+                                <span>Extra Blanket/Pillow (+Rs 30)</span>
+                            </label>
+                        </div>
+                        <div id="availability-info" class="info-box"></div>
+                        <div class="form-group">
+                            <label>Number of Passengers (Max 6)</label>
+                            <input type="number" id="passenger-count" min="1" max="6" value="1">
+                        </div>
+                        <button id="proceed-booking-btn" class="btn btn-success">
+                            <i class="fas fa-arrow-right"></i> PROCEED TO BOOK
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Passenger Screen -->
+        <div id="passenger-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-icon back-btn"><i class="fas fa-arrow-left"></i></button>
+                    <span>Passenger Details</span>
+                </div>
+            </header>
+            <div class="content-container">
+                <div id="passenger-forms"></div>
+                <div class="passenger-nav">
+                    <button id="prev-passenger-btn" class="btn btn-secondary hidden">Previous</button>
+                    <button id="next-passenger-btn" class="btn btn-primary">Next Passenger</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Payment Screen -->
+        <div id="payment-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-icon back-btn"><i class="fas fa-arrow-left"></i></button>
+                    <span>Payment</span>
+                </div>
+            </header>
+            <div class="content-container">
+                <div class="payment-card">
+                    <h3><i class="fas fa-file-invoice"></i> Booking Summary</h3>
+                    <div id="payment-summary"></div>
+                    <div class="total-amount">
+                        <span>Total Amount:</span>
+                        <span id="total-amount-display">Rs 0.00</span>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <select id="payment-method">
+                            <option value="UPI">UPI</option>
+                            <option value="Credit/Debit Card">Credit/Debit Card</option>
+                            <option value="Net Banking">Net Banking</option>
+                            <option value="Wallet">Wallet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Details</label>
+                        <input type="text" id="payment-details" placeholder="UPI ID / Card Number / Account">
+                    </div>
+                    <button id="pay-confirm-btn" class="btn btn-success btn-full">
+                        <i class="fas fa-credit-card"></i> PAY AND CONFIRM
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ticket Screen -->
+        <div id="ticket-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <span><i class="fas fa-ticket-alt"></i> E-Ticket</span>
+                </div>
+            </header>
+            <div class="content-container">
+                <div class="ticket-card">
+                    <div class="ticket-header">
+                        <i class="fas fa-train"></i>
+                        <h3>INDIAN RAILWAYS</h3>
+                        <p>Electronic Reservation Slip</p>
+                    </div>
+                    <div id="ticket-content"></div>
+                    <div class="ticket-actions">
+                        <button id="book-another-btn" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Book Another
+                        </button>
+                        <button id="ticket-dashboard-btn" class="btn btn-success">
+                            <i class="fas fa-home"></i> Dashboard
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PNR Status Screen -->
+        <div id="pnr-status-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-icon back-btn"><i class="fas fa-arrow-left"></i></button>
+                    <span>PNR Status Enquiry</span>
+                </div>
+            </header>
+            <div class="content-container">
+                <div class="pnr-search">
+                    <div class="form-group">
+                        <label>Enter PNR Number</label>
+                        <input type="text" id="pnr-input" placeholder="e.g., PNR123456">
+                    </div>
+                    <button id="check-pnr-btn" class="btn btn-primary">
+                        <i class="fas fa-search"></i> CHECK STATUS
+                    </button>
+                </div>
+                <div id="pnr-result" class="pnr-result hidden"></div>
+            </div>
+        </div>
+
+        <!-- Cancel Screen -->
+        <div id="cancel-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-icon back-btn"><i class="fas fa-arrow-left"></i></button>
+                    <span>Cancel Ticket</span>
+                </div>
+            </header>
+            <div class="content-container">
+                <div class="cancel-search">
+                    <div class="form-group">
+                        <label>Enter PNR Number</label>
+                        <input type="text" id="cancel-pnr-input" placeholder="e.g., PNR123456">
+                    </div>
+                    <button id="search-cancel-btn" class="btn btn-primary">
+                        <i class="fas fa-search"></i> SEARCH
+                    </button>
+                </div>
+                <div id="cancel-details" class="cancel-details hidden"></div>
+            </div>
+        </div>
+
+        <!-- Schedule Screen -->
+        <div id="schedule-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-icon back-btn"><i class="fas fa-arrow-left"></i></button>
+                    <span>Train Schedule</span>
+                </div>
+            </header>
+            <div class="content-container">
+                <div class="schedule-search">
+                    <div class="form-group">
+                        <label>Select Train</label>
+                        <select id="schedule-train-select"></select>
+                    </div>
+                    <button id="view-schedule-btn" class="btn btn-primary">
+                        <i class="fas fa-eye"></i> VIEW SCHEDULE
+                    </button>
+                </div>
+                <div id="schedule-result" class="schedule-result hidden"></div>
+            </div>
+        </div>
+
+        <!-- Profile Screen -->
+        <div id="profile-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <button class="btn btn-icon back-btn"><i class="fas fa-arrow-left"></i></button>
+                    <span>My Profile</span>
+                </div>
+            </header>
+            <div class="content-container">
+                <div id="profile-info" class="profile-card"></div>
+                <h3 class="section-title"><i class="fas fa-history"></i> Recent Bookings</h3>
+                <div id="profile-bookings" class="bookings-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-message"></span>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
