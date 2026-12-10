@@ -214,4 +214,5 @@ Java Full Stack Developer
 
 - 📧 Email: adiid2395@gmail.com
 - 💻 GitHub: [adiid2395-ctrl](https://github.com/adiid2395-ctrl)
-- 💼 LinkedIn: www.linkedin.com/in/aditya-kumar-dwivedi
+- 💼 LinkedIn: [https://www.linkedin.com/in/aditya-kumar-dwivedi
+](https://www.linkedin.com/in/aditya-kumar-dwivedi)
